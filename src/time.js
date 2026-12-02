@@ -22,3 +22,8 @@ export function formatCountdown(ms) {
   if (m > 0) return `${m}m ${sec}s`
   return `${sec}s`
 }
+
+// 1 -> "1", 0.5 -> "0.5", "0.25" -> "0.25", 3.50 -> "3.5"
+export function formatPoints(p) {
+  return String(Math.round(Number(p) * 100) / 100)
+}

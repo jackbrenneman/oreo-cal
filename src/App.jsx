@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { rpc } from './supabase.js'
-import { formatCountdown, todayInDecemberET } from './time.js'
+import { formatCountdown, formatPoints, todayInDecemberET } from './time.js'
 
 const NAME_KEY = 'oreo-cal-name'
 
@@ -25,12 +25,18 @@ export default function App() {
   const [name, setName] = useState(loadName)
   const [selected, setSelected] = useState(() => todayInDecemberET() ?? 1)
   const [overview, setOverview] = useState([])
+  const [standings, setStandings] = useState([])
   const [error, setError] = useState('')
 
   const refreshOverview = useCallback(async () => {
     if (!name) return
     try {
-      setOverview(await rpc('get_overview', { p_name: name }))
+      const [o, s] = await Promise.all([
+        rpc('get_overview', { p_name: name }),
+        rpc('get_leaderboard'),
+      ])
+      setOverview(o)
+      setStandings(s)
     } catch (e) {
       setError(e.message)
     }
@@ -104,6 +110,8 @@ export default function App() {
       </div>
 
       <DayView key={`${selected}-${name}`} day={selected} name={name} onChange={refreshOverview} />
+
+      <Standings rows={standings} name={name} />
     </main>
   )
 }
@@ -263,7 +271,12 @@ function DayView({ day, name, onChange }) {
             {data.guesses.map((g) => (
               <li key={g.name}>
                 <span className="who">{g.name}</span>
-                {data.is_revealed && <span className="what">{g.guess}</span>}
+                {data.is_revealed && (
+                  <span className="what">
+                    {g.guess}
+                    {g.points != null && <span className="pts">{formatPoints(g.points)}</span>}
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -288,7 +301,14 @@ function Answer({ data, hasGuessed, msLeft }) {
     <div className="answer">
       <span className="label">The real flavor</span>
       {data.answer ? (
-        <span className="value">{data.answer}</span>
+        <>
+          <span className="value">{data.answer}</span>
+          {data.my_points != null && (
+            <span className="caption">
+              You got {formatPoints(data.my_points)} {Number(data.my_points) === 1 ? 'point' : 'points'}
+            </span>
+          )}
+        </>
       ) : (
         <>
           <span className="value blurred" aria-hidden="true">
@@ -298,5 +318,25 @@ function Answer({ data, hasGuessed, msLeft }) {
         </>
       )}
     </div>
+  )
+}
+
+function Standings({ rows, name }) {
+  if (!rows.length) return null
+  const me = name.trim().toLowerCase()
+  return (
+    <section className="card standings">
+      <h2>Standings</h2>
+      <ol>
+        {rows.map((r, i) => (
+          <li key={r.name} className={r.name.toLowerCase() === me ? 'me' : undefined}>
+            <span className="rank">{i + 1}</span>
+            <span className="who">{r.name}</span>
+            <span className="total">{formatPoints(r.total)}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="hint">Points count once each day's answer is revealed at 8 PM ET.</p>
+    </section>
   )
 }

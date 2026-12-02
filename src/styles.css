@@ -246,3 +246,96 @@ button.link {
   color: var(--muted);
   margin-top: -4px;
 }
+
+.guessers .pts {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--cookie);
+  color: var(--creme);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* standings */
+.standings ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.standings li {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.standings li.me {
+  font-weight: 700;
+}
+
+.standings .rank {
+  color: var(--muted);
+}
+
+/* admin scoring */
+.admin-day {
+  border-bottom: 1px solid var(--border);
+  padding: 6px 0;
+}
+
+.score-panel {
+  margin: 4px 0 8px 64px;
+}
+
+.score-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.score-row .guess-text {
+  color: var(--muted);
+}
+
+.score-row .controls {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.score-row .controls button {
+  padding: 6px 10px;
+  background: #e9e1d3;
+  color: var(--ink);
+}
+
+.score-row .controls button.on {
+  background: var(--cookie);
+  color: var(--creme);
+}
+
+.score-row .controls input {
+  width: 64px;
+  flex: none;
+  padding: 6px 8px;
+}
+
+.score-row .saved {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@media (max-width: 480px) {
+  .score-panel {
+    margin-left: 0;
+  }
+  .score-row {
+    grid-template-columns: 1fr;
+  }
+}
