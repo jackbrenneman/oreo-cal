@@ -1,0 +1,248 @@
+:root {
+  --bg: #f6f1e7;
+  --card: #fffdf8;
+  --ink: #2b2220;
+  --muted: #7a6b66;
+  --cookie: #2b2220;
+  --cookie-2: #43332f;
+  --creme: #fffaf0;
+  --accent: #1f5fbf;
+  --good: #2f7d4f;
+  --bad: #b3261e;
+  --border: #e6dccb;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+}
+
+h2 {
+  margin: 0 0 16px;
+}
+
+h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.sub,
+.hint {
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.hint {
+  font-size: 0.9rem;
+  margin: 8px 0 0;
+}
+
+.whoami {
+  margin: 0 0 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+
+input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background: var(--cookie);
+  color: var(--creme);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+button.link {
+  background: none;
+  color: var(--accent);
+  padding: 0;
+  font-weight: normal;
+  text-decoration: underline;
+}
+
+.error {
+  color: var(--bad);
+}
+
+/* calendar grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.door {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--cookie-2) 0 45%, var(--cookie) 46%);
+  color: var(--creme);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 3px solid transparent;
+}
+
+.door .num {
+  font-size: 1.1rem;
+}
+
+.door.locked {
+  background: #d9cfc0;
+  color: #8f8279;
+}
+
+.door.today {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px #c9a227;
+}
+
+.door.selected {
+  border-color: var(--accent);
+}
+
+.door .check {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--good);
+  color: #fff;
+  font-size: 0.75rem;
+  display: grid;
+  place-items: center;
+}
+
+/* answer */
+.answer {
+  margin: 20px 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--cookie);
+  color: var(--creme);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.answer .label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+.answer .value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.answer .blurred {
+  filter: blur(8px);
+  user-select: none;
+}
+
+.answer .caption {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+/* guessers */
+.guessers ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.guessers li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.guessers .what {
+  color: var(--muted);
+  text-align: right;
+}
+
+/* admin */
+.admin-row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 0;
+}
+
+.admin-row .day {
+  font-weight: 600;
+}
+
+.admin-row .status {
+  grid-column: 2 / -1;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: -4px;
+}
